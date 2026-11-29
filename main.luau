@@ -118,8 +118,7 @@ local function MoveToLocation(position: Vector3, root: BasePart): nil
 
     task.spawn(function()
         while tweening do
-
-            if not runningstate then 
+            if not runningstate then
                 warn("[TweenService] runningstate false")
                 tweening = false
                 break
@@ -142,9 +141,11 @@ local function MoveToLocation(position: Vector3, root: BasePart): nil
             local distance: number = toTarget.Magnitude
 
             local stopDistance: number = 1
+            local minSpeed: number = 2
+            local deceleration: number = 8
 
             if distance <= stopDistance then
-                linearVelocity.VectorVelocity = Vector3.new(0, 0, 0)
+                linearVelocity.VectorVelocity = Vector3.zero
                 task.wait(0.1)
                 linearVelocity.Enabled = false
                 targetPosition = nil
@@ -153,7 +154,14 @@ local function MoveToLocation(position: Vector3, root: BasePart): nil
             end
 
             local direction: Vector3 = toTarget.Unit
-            linearVelocity.VectorVelocity = direction * speed
+
+            local currentSpeed: number = math.clamp(
+                distance * deceleration,
+                minSpeed,
+                speed
+            )
+
+            linearVelocity.VectorVelocity = direction * currentSpeed
 
             task.wait()
         end
