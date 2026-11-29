@@ -142,7 +142,7 @@ local function MoveToLocation(position: Vector3, root: BasePart): nil
 
             local stopDistance: number = 1
             local minSpeed: number = 2
-            local deceleration: number = 8
+            local deceleration: number = 20
 
             if distance <= stopDistance then
                 linearVelocity.VectorVelocity = Vector3.zero
